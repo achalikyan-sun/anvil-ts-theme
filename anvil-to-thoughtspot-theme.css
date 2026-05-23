@@ -1,0 +1,839 @@
+/**
+ * ============================================================
+ * ANVIL → THOUGHTSPOT THEME MAPPING
+ * Analytics Platform — Reporting Northstar
+ * ============================================================
+ *
+ * Source tokens: @servicetitan/tokens v12.9.0 (light theme)
+ * Target: ThoughtSpot Visual Embed SDK CSS customizations
+ *
+ * Coverage legend:
+ *   ✅ FULL    — direct TS variable, maps cleanly to Anvil token
+ *   ⚠️ PARTIAL — covered but limited (no 1:1 token, best approximation)
+ *   ❌ GAP     — no TS variable; override via rules_UNSTABLE or host CSS
+ *
+ * Usage (Visual Embed SDK):
+ *   init({
+ *     customizations: {
+ *       style: {
+ *         customCSSUrl: "https://cdn.jsdelivr.net/gh/<your-org>/<repo>/anvil-to-thoughtspot-theme.css"
+ *       }
+ *     }
+ *   });
+ *
+ * ============================================================
+ * ANVIL PRIMITIVE TOKENS (reference — do not change these)
+ * ============================================================
+ *
+ *   App surfaces:
+ *     app.background          #fcfcfc
+ *     app.backgroundAlt       #f7f7f7
+ *     surface.default         #ffffff
+ *     surface.grey            #eeeeee
+ *     surface.greySubdued     #f7f7f7
+ *     surface.primary         #0265dc
+ *     surface.primarySubdued  #e0f2ff
+ *
+ *   Text:
+ *     text.default            #141414
+ *     text.subdued            #606162
+ *     text.primary            #0265dc
+ *     text.onPrimary          #ffffff
+ *     text.onGrey             #444445
+ *     text.onGreySubdued      #949596
+ *
+ *   Border:
+ *     border.grey             #dfe0e1
+ *     border.greyStrong       #bcbcbd
+ *     border.default          #949596
+ *     border.primary          #0265dc
+ *
+ *   Hover / Active:
+ *     hover.default           rgba(20,20,20,0.08)
+ *     hover.primary           rgba(2,101,220,0.1)
+ *     active.default          rgba(20,20,20,0.2)
+ *     active.primary          rgba(2,101,220,0.3)
+ *
+ *   Status:
+ *     status.critical         #e13212
+ *     status.success          #007a4d
+ *     status.warning          #ffbe00
+ *     status.info             #0265dc
+ *
+ *   Typography:
+ *     --base-font-family      'Nunito Sans', sans-serif
+ *     --display-font-family   'Sofia Pro', SofiaPro, sans-serif
+ *     --typescale-0  10px | --typescale-1  12px | --typescale-2  14px
+ *     --typescale-3  16px | --typescale-4  20px | --typescale-5  26px
+ *     --typescale-6  32px
+ *
+ *   Border radius:
+ *     --border-radius-1       3px   (default — buttons, inputs, cards)
+ *     --border-radius-2       6px   (medium — modals, larger cards)
+ *     --border-radius-pill    500em
+ *     --border-radius-circular 50%
+ *
+ *   Shadows:
+ *     --shadow-size-1         0 1px 2px rgba(20,20,20,.1)   (card default)
+ *     --shadow-size-2         0 2px 8px rgba(20,20,20,.1)   (popover, dropdown)
+ *     --shadow-size-3         0 8px 24px rgba(20,20,20,.1)  (dialog, drawer)
+ *     --shadow-focus          0 0 0 3px rgba(169,209,255,1) (focus ring)
+ *
+ * ============================================================
+ */
+
+
+/* ============================================================
+   LOAD ANVIL FONTS
+   Both fonts must be loaded for the mapping to render correctly.
+   Sofia Pro is licensed; replace CDN path with your internal host.
+   ============================================================ */
+
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/nunitosans/v15/pe0TMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfGWVpNn64CL7U8upHZIbMV5QY.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/nunitosans/v15/pe0TMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfGWVpNn64CL7U8upHZIbMV5TI_mQ.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/nunitosans/v15/pe0TMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfGWVpNn64CL7U8upHZIbMV5Ss_mQ.woff2') format('woff2');
+}
+
+/* ============================================================
+   SECTION 1 — GLOBAL / ROOT
+   Components: Page, all screens
+   ============================================================ */
+
+:root {
+
+  /* ✅ FULL | Anvil app.background → TS root background
+     Anvil: app.background = #fcfcfc (neutral-10)
+     Applied to: Liveboard, Answer, Search, Home pages */
+  --ts-var-root-background: #fcfcfc;
+
+  /* ✅ FULL | Anvil text.default → TS root text color
+     Anvil: text.default = #141414 (neutral-400)
+     Applied to: all text across TS UI */
+  --ts-var-root-color: #141414;
+
+  /* ✅ FULL | Anvil text.subdued → TS secondary text
+     Anvil: text.subdued = #606162 (neutral-100) */
+  --ts-var-root-secondary-color: #606162;
+
+  /* ✅ FULL | Anvil --base-font-family → TS root font
+     Anvil uses Nunito Sans for all body/UI text
+     NOTE: TS does not support separate headline (Sofia Pro) at this level */
+  --ts-var-root-font-family: 'Nunito Sans', sans-serif;
+
+  /* ⚠️ PARTIAL | Anvil uses sentence case throughout
+     TS default is sentence case; set to none to preserve Anvil convention */
+  --ts-var-root-text-transform: none;
+
+  /* ✅ FULL | Anvil text.primary → TS application-color (toggle buttons, titles)
+     Anvil: text.primary = #0265dc (color-blue-500) */
+  --ts-var-application-color: #0265dc;
+
+  /* ✅ FULL | Anvil hover.default → TS segment control hover
+     Anvil: hover.default = rgba(20,20,20,0.08) */
+  --ts-var-segment-control-hover-background: rgba(20, 20, 20, 0.08);
+
+
+  /* ============================================================
+     SECTION 2 — NAVIGATION PANEL
+     Components: Side Nav, Toolbar (top nav portion)
+     ============================================================ */
+
+  /* ✅ FULL | Anvil surface.default → TS nav background
+     Anvil: surface.default = #ffffff
+     The Toolbar and Side Nav use white surface in light mode */
+  --ts-var-nav-background: #ffffff;
+
+  /* ✅ FULL | Anvil text.default → TS nav text */
+  --ts-var-nav-color: #141414;
+
+  /* ✅ FULL | Anvil surface.primary → TS search-data button background
+     Anvil: Primary action button surface = #0265dc (color-blue-500) */
+  --ts-var-search-data-button-background: #0265dc;
+
+  /* ✅ FULL | Anvil text.onPrimary → TS search-data button font color
+     Anvil: text on primary surface = #ffffff */
+  --ts-var-search-data-button-font-color: #ffffff;
+
+  /* ✅ FULL | Anvil --base-font-family → TS search-data button font */
+  --ts-var-search-data-button-font-family: 'Nunito Sans', sans-serif;
+
+
+  /* ============================================================
+     SECTION 3 — BUTTONS
+     Components: Button (primary, secondary, destructive) — all screens
+     ============================================================ */
+
+  /* ✅ FULL | Anvil --border-radius-1 → TS main button radius
+     Anvil default border radius: 3px */
+  --ts-var-button-border-radius: 3px;
+
+  /* ✅ FULL | Anvil --border-radius-1 → TS icon/small button radius */
+  --ts-var-button--icon-border-radius: 3px;
+
+  /* --- Primary button (e.g. Go, Pin, Save) --- */
+
+  /* ✅ FULL | Anvil surface.primary → TS primary button background */
+  --ts-var-button--primary-background: #0265dc;
+
+  /* ✅ FULL | Anvil text.onPrimary → TS primary button text color */
+  --ts-var-button--primary-color: #ffffff;
+
+  /* ✅ FULL | Anvil --base-font-family → TS primary button font */
+  --ts-var-button--primary--font-family: 'Nunito Sans', sans-serif;
+
+  /* ✅ FULL | Anvil hover.onPrimary → TS primary button hover
+     Anvil: hover on primary surface = rgba(255,255,255,0.16) layered on brand */
+  --ts-var-button--primary--hover-background: #004491;
+
+  /* ✅ FULL | Anvil active.onPrimary → TS primary button active
+     Anvil: active.onPrimary = rgba(20,20,20,0.16) on primary surface */
+  --ts-var-button--primary--active-background: #003580;
+
+  /* --- Secondary button (e.g. Edit, Explore, Share, More menu) --- */
+
+  /* ✅ FULL | Anvil surface.default → TS secondary button background
+     Anvil secondary buttons use white/transparent bg with border */
+  --ts-var-button--secondary-background: #ffffff;
+
+  /* ✅ FULL | Anvil text.default → TS secondary button text */
+  --ts-var-button--secondary-color: #141414;
+
+  /* ✅ FULL | Anvil --base-font-family → TS secondary button font */
+  --ts-var-button--secondary--font-family: 'Nunito Sans', sans-serif;
+
+  /* ✅ FULL | Anvil hover.default → TS secondary button hover
+     Anvil: hover.default = rgba(20,20,20,0.08) */
+  --ts-var-button--secondary--hover-background: rgba(20, 20, 20, 0.08);
+
+  /* ✅ FULL | Anvil active.default → TS secondary button active */
+  --ts-var-button--secondary--active-background: rgba(20, 20, 20, 0.2);
+
+  /* --- Tertiary button (e.g. Undo, Redo, Reset) --- */
+
+  /* ✅ FULL | Anvil text.subdued → TS tertiary button text */
+  --ts-var-button--tertiary-color: #606162;
+
+  /* ✅ FULL | Anvil transparent → TS tertiary button background */
+  --ts-var-button--tertiary-background: transparent;
+
+  /* ✅ FULL | Anvil hover.subdued → TS tertiary button hover */
+  --ts-var-button--tertiary--hover-background: rgba(68, 68, 69, 0.04);
+
+  /* ✅ FULL | Anvil active.default → TS tertiary button active */
+  --ts-var-button--tertiary--active-background: rgba(20, 20, 20, 0.1);
+
+
+  /* ============================================================
+     SECTION 4 — MENUS & DROPDOWNS
+     Components: Menu, Overflow, Select Field, Combobox
+     ============================================================ */
+
+  /* ✅ FULL | Anvil text.default → TS menu item text */
+  --ts-var-menu-color: #141414;
+
+  /* ✅ FULL | Anvil surface.default → TS menu panel background
+     Anvil dropdowns use white surface with shadow-size-2 */
+  --ts-var-menu-background: #ffffff;
+
+  /* ✅ FULL | Anvil --base-font-family → TS menu font */
+  --ts-var-menu-font-family: 'Nunito Sans', sans-serif;
+
+  /* ✅ FULL | Anvil text-transform none → TS menu text transform */
+  --ts-var-menu-text-transform: none;
+
+  /* ✅ FULL | Anvil hover.default → TS menu item hover */
+  --ts-var-menu--hover-background: rgba(20, 20, 20, 0.08);
+
+  /* ✅ FULL | Anvil border.grey → TS menu separator */
+  --ts-var-menu-separator-background: #dfe0e1;
+
+  /* ✅ FULL | Anvil text.primary → TS menu selected item text */
+  --ts-var-menu-selected-text-color: #0265dc;
+
+  /* ✅ FULL | Anvil list-hover → TS list pages hover
+     Components: Data Table row hover, Reporting Dictionary, List View */
+  --ts-var-list-hover-background: rgba(20, 20, 20, 0.08);
+
+  /* ✅ FULL | Anvil surface.primarySubdued → TS list selected item */
+  --ts-var-list-selected-background: #e0f2ff;
+
+
+  /* ============================================================
+     SECTION 5 — DIALOGS & DRAWERS
+     Components: Dialog, Drawer
+     ============================================================ */
+
+  /* ✅ FULL | Anvil surface.default → TS dialog body background */
+  --ts-var-dialog-body-background: #ffffff;
+
+  /* ✅ FULL | Anvil text.default → TS dialog body text */
+  --ts-var-dialog-body-color: #141414;
+
+  /* ✅ FULL | Anvil surface.default → TS dialog header background */
+  --ts-var-dialog-header-background: #ffffff;
+
+  /* ✅ FULL | Anvil text.default → TS dialog header text */
+  --ts-var-dialog-header-color: #141414;
+
+  /* ✅ FULL | Anvil surface.greySubdued → TS dialog footer background
+     Anvil dialog footers typically use the alt background */
+  --ts-var-dialog-footer-background: #f7f7f7;
+
+
+  /* ============================================================
+     SECTION 6 — CHECKBOXES
+     Components: Data Table (row selection), Filter Bar, Combobox
+     ============================================================ */
+
+  /* ✅ FULL | Anvil border.grey → TS checkbox default border */
+  --ts-var-checkbox-border-color: #dfe0e1;
+
+  /* ✅ FULL | Anvil border.primary → TS checkbox hover border */
+  --ts-var-checkbox-hover-border: #0265dc;
+
+  /* ✅ FULL | Anvil status.critical → TS checkbox error border */
+  --ts-var-checkbox-error-border: #e13212;
+
+  /* ✅ FULL | Anvil surface.primary → TS checked checkbox color */
+  --ts-var-checkbox-checked-color: #0265dc;
+
+  /* ✅ FULL | Anvil text.onGreySubdued → TS disabled checkbox */
+  --ts-var-checkbox-checked-disabled: #949596;
+
+  /* ✅ FULL | Anvil hover.primary → TS highlighted checkbox hover */
+  --ts-var-checkbox-highlighted-hover-color: rgba(2, 101, 220, 0.1);
+
+  /* ✅ FULL | Anvil active.primary → TS active checkbox */
+  --ts-var-checkbox-active-color: rgba(2, 101, 220, 0.3);
+
+  /* ✅ FULL | Anvil surface.default → TS checkbox background */
+  --ts-var-checkbox-background-color: #ffffff;
+
+
+  /* ============================================================
+     SECTION 7 — FILTER CHIPS
+     Components: Chip, Filter Bar, Dashboard filter chips
+     ============================================================ */
+
+  /* ✅ FULL | Anvil --border-radius-pill → TS chip border radius
+     Anvil Chip component uses pill radius */
+  --ts-var-chip-border-radius: 500em;
+
+  /* ✅ FULL | Anvil shadow-size-1 → TS chip shadow */
+  --ts-var-chip-box-shadow: 0 1px 2px rgba(20, 20, 20, 0.1);
+
+  /* ✅ FULL | Anvil surface.grey → TS chip background */
+  --ts-var-chip-background: #eeeeee;
+
+  /* ✅ FULL | Anvil text.onGrey → TS chip text color */
+  --ts-var-chip-color: #444445;
+
+  /* ✅ FULL | Anvil --base-font-family → TS chip font */
+  --ts-var-chip-title-font-family: 'Nunito Sans', sans-serif;
+
+  /* ✅ FULL | Anvil hover.onGrey → TS chip hover background */
+  --ts-var-chip--hover-background: rgba(20, 20, 20, 0.08);
+
+  /* ✅ FULL | Anvil text.onGrey → TS chip hover text */
+  --ts-var-chip--hover-color: #444445;
+
+  /* ✅ FULL | Anvil surface.primarySubdued → TS active chip background */
+  --ts-var-chip--active-background: #e0f2ff;
+
+  /* ✅ FULL | Anvil text.primary → TS active chip text */
+  --ts-var-chip--active-color: #0265dc;
+
+
+  /* ============================================================
+     SECTION 8 — LIVEBOARD
+     Components: Dashboard View, Module View (TS Liveboard surface)
+     ============================================================ */
+
+  /* ✅ FULL | Anvil app.background → TS Liveboard layout background */
+  --ts-var-liveboard-layout-background: #fcfcfc;
+
+  /* ✅ FULL | Anvil surface.primary → TS Liveboard edit bar background
+     The edit mode bar maps to Anvil's primary action surface */
+  --ts-var-liveboard-edit-bar-background: #0265dc;
+
+  /* ✅ FULL | Anvil surface.primarySubdued → TS cross-filter layout bg */
+  --ts-var-liveboard-cross-filter-layout-background: #e0f2ff;
+
+  /* ✅ FULL | Anvil --border-radius-2 → TS tile border radius
+     Anvil Card component uses 6px (border-radius-2) */
+  --ts-var-liveboard-tile-border-radius: 6px;
+
+  /* ✅ FULL | Anvil text.default → TS Liveboard header font */
+  --ts-var-liveboard-header-font-color: #141414;
+
+  /* ✅ FULL | Anvil text.default → TS note tile heading */
+  --ts-var-liveboard-notetitle-heading-font-color: #141414;
+
+  /* ✅ FULL | Anvil text.subdued → TS note tile body */
+  --ts-var-liveboard-notetitle-body-font-color: #606162;
+
+  /* --- Liveboard grouping (Early Access — enable via SDK flag) --- */
+
+  /* ✅ FULL | Anvil surface.greySubdued → TS group background */
+  --ts-var-liveboard-group-background: #f7f7f7;
+
+  /* ✅ FULL | Anvil text.default → TS group title */
+  --ts-var-liveboard-group-title-font-color: #141414;
+
+  /* ✅ FULL | Anvil border.grey → TS group border */
+  --ts-var-liveboard-group-border-color: #dfe0e1;
+
+  /* ✅ FULL | Anvil text.subdued → TS group description */
+  --ts-var-liveboard-group-description-font-color: #606162;
+
+  /* ✅ FULL | Anvil text.default → TS tile title within group */
+  --ts-var-liveboard-group-tile-title-font-color: #141414;
+
+  /* ✅ FULL | Anvil text.subdued → TS tile description within group */
+  --ts-var-liveboard-group-tile-description-font-color: #606162;
+
+  /* ✅ FULL | Anvil border.grey → TS tile border */
+  --ts-var-liveboard-tile-border-color: #dfe0e1;
+
+  /* ✅ FULL | Anvil surface.default → TS tile background
+     Anvil Card uses white surface with shadow */
+  --ts-var-liveboard-tile-background: #ffffff;
+
+  /* ✅ FULL | Anvil text.primary → TS parameter chip text */
+  --ts-var-parameter-chip-text-color: #0265dc;
+
+
+  /* ============================================================
+     SECTION 9 — VISUALIZATION & ANSWER
+     Components: Module View charts/tables, Viz tiles
+     ============================================================ */
+
+  /* ✅ FULL | Anvil text.default → TS viz/answer title */
+  --ts-var-viz-title-color: #141414;
+
+  /* ✅ FULL | Anvil --display-font-family → TS viz title font
+     Anvil uses Sofia Pro for titles/headlines */
+  --ts-var-viz-title-font-family: 'Sofia Pro', 'Nunito Sans', sans-serif;
+
+  /* ✅ FULL | Anvil none → TS viz title text transform */
+  --ts-var-viz-title-text-transform: none;
+
+  /* ✅ FULL | Anvil text.subdued → TS viz description/subtitle */
+  --ts-var-viz-description-color: #606162;
+
+  /* ✅ FULL | Anvil --base-font-family → TS viz description font */
+  --ts-var-viz-description-font-family: 'Nunito Sans', sans-serif;
+
+  /* ✅ FULL | Anvil none → TS viz description text transform */
+  --ts-var-viz-description-text-transform: none;
+
+  /* ✅ FULL | Anvil --border-radius-2 → TS viz tile border radius */
+  --ts-var-viz-border-radius: 6px;
+
+  /* ✅ FULL | Anvil shadow-size-1 → TS viz tile shadow */
+  --ts-var-viz-box-shadow: 0 1px 2px rgba(20, 20, 20, 0.1);
+
+  /* ✅ FULL | Anvil surface.default → TS viz tile background */
+  --ts-var-viz-background: #ffffff;
+
+  /* ✅ FULL | Anvil hover.default → TS viz legend hover */
+  --ts-var-viz-legend-hover-background: rgba(20, 20, 20, 0.08);
+
+  /* --- Chart switcher --- */
+
+  /* ✅ FULL | Anvil surface.grey → TS chart switcher background */
+  --ts-var-answer-view-table-chart-switcher-background: #eeeeee;
+
+  /* ✅ FULL | Anvil surface.primarySubdued → TS active chart type */
+  --ts-var-answer-view-table-chart-switcher-active-background: #e0f2ff;
+
+  /* --- Chart selection widget --- */
+
+  /* ✅ FULL | Anvil surface.primarySubdued → TS selected chart icon */
+  --ts-var-answer-chart-select-background: #e0f2ff;
+
+  /* ✅ FULL | Anvil hover.primary → TS chart icon hover */
+  --ts-var-answer-chart-hover-background: rgba(2, 101, 220, 0.1);
+
+  /* --- Edit & data panel --- */
+
+  /* ✅ FULL | Anvil surface.greySubdued → TS edit panel background */
+  --ts-var-answer-edit-panel-background-color: #f7f7f7;
+
+  /* ✅ FULL | Anvil surface.greySubdued → TS data panel background */
+  --ts-var-answer-data-panel-background-color: #f7f7f7;
+
+
+  /* ============================================================
+     SECTION 10 — AXIS LABELS & CHART TYPOGRAPHY
+     ============================================================ */
+
+  /* ✅ FULL | Anvil text.subdued → TS axis title color */
+  --ts-var-axis-title-color: #606162;
+
+  /* ✅ FULL | Anvil --base-font-family → TS axis title font */
+  --ts-var-axis-title-font-family: 'Nunito Sans', sans-serif;
+
+  /* ✅ FULL | Anvil text.onGreySubdued → TS axis data label color */
+  --ts-var-axis-data-label-color: #949596;
+
+  /* ✅ FULL | Anvil --base-font-family → TS axis label font */
+  --ts-var-axis-data-label-font-family: 'Nunito Sans', sans-serif;
+
+
+  /* ============================================================
+     SECTION 11 — SEARCH BAR & AUTOCOMPLETE
+     Components: Search Field, Filter Bar, Atlas AI panel
+     ============================================================ */
+
+  /* ✅ FULL | Anvil text.default → TS search bar text color */
+  --ts-var-search-bar-text-font-color: #141414;
+
+  /* ✅ FULL | Anvil --base-font-family → TS search bar font */
+  --ts-var-search-bar-text-font-family: 'Nunito Sans', sans-serif;
+
+  /* ✅ FULL | Anvil font-style normal */
+  --ts-var-search-bar-text-font-style: normal;
+
+  /* ✅ FULL | Anvil surface.default → TS search bar background */
+  --ts-var-search-bar-background: #ffffff;
+
+  /* ✅ FULL | Anvil surface.default → TS autocomplete panel background */
+  --ts-var-search-auto-complete-background: #ffffff;
+
+  /* ✅ FULL | Anvil text.default → TS autocomplete text */
+  --ts-var-search-auto-complete-font-color: #141414;
+
+  /* ✅ FULL | Anvil text.subdued → TS autocomplete subtext
+     Maps to Anvil's subdued/helper text pattern */
+  --ts-var-search-auto-complete-subtext-font-color: #606162;
+
+  /* ✅ FULL | Anvil hover.default → TS autocomplete row hover */
+  --ts-var-search-bar-auto-complete-hover-background: rgba(20, 20, 20, 0.08);
+
+  /* ✅ FULL | Anvil surface.grey → TS navigation button background
+     (Undo/Redo/Reset buttons in search) */
+  --ts-var-search-navigation-button-background: #eeeeee;
+
+  /* ✅ FULL | Anvil surface.greySubdued → TS navigation help text bg */
+  --ts-var-search-bar-navigation-help-text-background: #f7f7f7;
+
+
+  /* ============================================================
+     SECTION 12 — SPOTTER (AI)
+     Components: Atlas AI panel, Spotter interface
+     ============================================================ */
+
+  /* ✅ FULL | Anvil surface.greySubdued → TS Spotter input background */
+  --ts-var-spotter-input-background: #f7f7f7;
+
+  /* ✅ FULL | Anvil surface.primarySubdued → TS Spotter prompt background */
+  --ts-var-spotter-prompt-background: #e0f2ff;
+
+
+  /* ============================================================
+     SECTION 13 — HOMEPAGE MODULES
+     ============================================================ */
+
+  /* ✅ FULL | Anvil text.primary → TS watchlist selected text */
+  --ts-var-home-watchlist-selected-text-color: #0265dc;
+
+  /* ✅ FULL | Anvil surface.grey → TS app icon background */
+  --ts-var-home-card-color: #eeeeee;
+
+  /* ✅ FULL | Anvil surface.default → TS favorites card background */
+  --ts-var-home-favorite-suggestion-card-background: #ffffff;
+
+  /* ✅ FULL | Anvil text.default → TS favorites card text */
+  --ts-var-home-favorite-suggestion-card-text-color: #141414;
+
+  /* ✅ FULL | Anvil text.default → TS favorites card font color */
+  --ts-var-home-favorite-suggestion-card-text-font-color: #141414;
+
+  /* ✅ FULL | Anvil text.primary → TS favorites star icon color */
+  --ts-var-home-favorite-suggestion-card-icon-color: #0265dc;
+
+
+  /* ============================================================
+     SECTION 14 — NATURAL LANGUAGE SEARCH (Sage)
+     ============================================================ */
+
+  /* ✅ FULL | Anvil surface.default → TS Sage header background */
+  --ts-var-sage-bar-header-background-color: #ffffff;
+
+  /* ✅ FULL | Anvil surface.grey → TS source selector background */
+  --ts-var-source-selector-background-color: #eeeeee;
+
+  /* ✅ FULL | Anvil text.default → TS Sage search box text */
+  --ts-var-sage-search-box-font-color: #141414;
+
+  /* ✅ FULL | Anvil surface.default → TS Sage search box background */
+  --ts-var-sage-search-box-background-color: #ffffff;
+
+  /* ✅ FULL | Anvil app.background → TS Sage embed background */
+  --ts-var-sage-embed-background-color: #fcfcfc;
+
+  /* ✅ FULL | Anvil surface.greySubdued → TS seed questions background */
+  --ts-var-sage-seed-questions-background: #f7f7f7;
+
+  /* ✅ FULL | Anvil text.default → TS seed questions text */
+  --ts-var-sage-seed-questions-font-color: #141414;
+
+  /* ✅ FULL | Anvil hover.default → TS seed questions hover */
+  --ts-var-sage-seed-questions-hover-background: rgba(20, 20, 20, 0.08);
+
+  /* ✅ FULL | Anvil hover.subdued → TS source selector hover */
+  --ts-var-source-selector-hover-color: rgba(68, 68, 69, 0.04);
+
+}
+
+
+/* ==============================================================
+   SECTION 15 — rules_UNSTABLE OVERRIDES
+   ❌ GAP: tokens with no official TS variable.
+   WARNING: These selectors may change with TS platform updates.
+   Test against TS version; add a comment with the version confirmed.
+   Components affected noted per block.
+   ============================================================== */
+
+/* ❌ GAP — FONT SIZES
+   Anvil typescale has no equivalent TS variable.
+   These target TS's internal elements to bring sizes closer to Anvil.
+   Anvil typescale-2 (14px) is the standard UI/body size. */
+
+/* Tab labels — Anvil Tab component: 14px Nunito Sans */
+.bk-tab-header .tab-header-item .tab-label {
+  font-size: 14px !important;
+  font-family: 'Nunito Sans', sans-serif !important;
+  font-weight: 600 !important;
+}
+
+/* Table cell text — Anvil Data Table: typescale-2 (14px), weight 400 */
+.ag-cell,
+.ag-header-cell-text {
+  font-size: 14px !important;
+  font-family: 'Nunito Sans', sans-serif !important;
+}
+
+/* KPI/metric value display — Anvil uses typescale-5 (26px) for hero numbers */
+.kpi-chart-content .kpi-value {
+  font-size: 26px !important;
+  font-family: 'Sofia Pro', 'Nunito Sans', sans-serif !important;
+  font-weight: 700 !important;
+}
+
+
+/* ❌ GAP — BORDER RADIUS ON INPUTS & MODALS
+   No TS variable exists. Anvil uses --border-radius-1 (3px) for inputs,
+   --border-radius-2 (6px) for modals.
+   Components: Text Field, Number Field, Date Field, Search Field,
+               Combobox, Select Field, Dialog, Drawer */
+
+/* Text inputs, search, combobox, select */
+.bk-input-field input,
+.bk-search-input input,
+.bk-dropdown-content {
+  border-radius: 3px !important;
+}
+
+/* Dialog / modal */
+.bk-overlay-content .dialog-content,
+.bk-dialog .dialog-body {
+  border-radius: 6px !important;
+}
+
+/* Drawer panel */
+.bk-side-panel {
+  border-radius: 0 !important;
+}
+
+/* Dropdown / Select panels */
+.bk-dropdown-menu {
+  border-radius: 6px !important;
+  box-shadow: 0 2px 8px rgba(20, 20, 20, 0.1) !important;
+}
+
+
+/* ❌ GAP — INPUT FOCUS RING
+   Anvil: --shadow-focus = 0 0 0 3px rgba(169,209,255,1) (focus.ringPrimary)
+   No TS variable. Applied to all interactive inputs.
+   Components: Text Field, Number Field, Date Field, Combobox, Search Field */
+
+.bk-input-field input:focus,
+.bk-search-input input:focus,
+.bk-select-field .bk-select-input:focus {
+  box-shadow: 0 0 0 3px rgba(120, 187, 250, 1) !important;
+  border-color: #0265dc !important;
+  outline: none !important;
+}
+
+
+/* ❌ GAP — INPUT DEFAULT BORDER
+   Anvil: border.grey = #dfe0e1
+   No TS variable for default input border state. */
+
+.bk-input-field input,
+.bk-select-field .bk-select-input {
+  border: 1px solid #dfe0e1 !important;
+}
+
+
+/* ❌ GAP — INPUT HOVER BORDER
+   Anvil: border.greyStrong = #bcbcbd on input hover */
+
+.bk-input-field input:hover,
+.bk-select-field .bk-select-input:hover {
+  border-color: #bcbcbd !important;
+}
+
+
+/* ❌ GAP — SEMANTIC / STATUS COLORS
+   Anvil defines critical, success, warning, info surfaces and text.
+   No dedicated TS variable set. These target error/status indicators
+   in forms and data quality alerts.
+   Components: Alert, Field Message, Badge (status variants) */
+
+/* Critical/error state text */
+.bk-field-message--critical,
+.bk-alert--critical .alert-title {
+  color: #bf2a00 !important;
+}
+
+/* Critical/error state icon and border */
+.bk-alert--critical {
+  background-color: #ffece9 !important;
+  border-color: #e13212 !important;
+}
+
+/* Success state */
+.bk-alert--success {
+  background-color: #cef8e0 !important;
+  border-color: #007a4d !important;
+}
+
+/* Warning state */
+.bk-alert--warning {
+  background-color: #fff9e2 !important;
+  border-color: #ffbe00 !important;
+}
+
+/* Info state */
+.bk-alert--info {
+  background-color: #e0f2ff !important;
+  border-color: #0265dc !important;
+}
+
+
+/* ❌ GAP — BADGE STATUS COLORS
+   Anvil Badge uses status colors for KPI lifecycle, benchmark coding.
+   Components: Badge (Admin Portal, Dashboard View, Intelligence Center) */
+
+/* KPI status badges — map to Anvil status surface tokens */
+.badge-container .badge[data-state="active"],
+.badge-container .badge[data-state="published"] {
+  background-color: #cef8e0 !important;
+  color: #005132 !important;
+}
+
+.badge-container .badge[data-state="deprecated"] {
+  background-color: #ffece9 !important;
+  color: #bf2a00 !important;
+}
+
+.badge-container .badge[data-state="draft"],
+.badge-container .badge[data-state="pending"] {
+  background-color: #fff9e2 !important;
+  color: #7a2f00 !important;
+}
+
+
+/* ❌ GAP — TOOLBAR / HEADER BORDER
+   Anvil Toolbar has a bottom border at border.grey.
+   The TS nav panel has no border variable. */
+
+.bk-base-chart-header,
+.pinboard-header {
+  border-bottom: 1px solid #dfe0e1 !important;
+}
+
+
+/* ❌ GAP — PROGRESS BAR
+   Component: Progress Bar (Goals View, Metrics Module).
+   No TS variable; targets the pace-to-goal bar.
+   Anvil uses surface.primary for fill, border.grey for track. */
+
+.progress-bar-fill {
+  background-color: #0265dc !important;
+  border-radius: 500em !important;
+}
+
+.progress-bar-track {
+  background-color: #dfe0e1 !important;
+  border-radius: 500em !important;
+}
+
+
+/* ❌ GAP — STEPPER ACTIVE STEP COLOR
+   Component: Stepper (Module Creation wizards, Workspace Onboarding).
+   No TS variable for step indicator active state. */
+
+.bk-stepper__step--active .bk-stepper__step-circle {
+  background-color: #0265dc !important;
+  border-color: #0265dc !important;
+  color: #ffffff !important;
+}
+
+.bk-stepper__step--completed .bk-stepper__step-circle {
+  background-color: #007a4d !important;
+  border-color: #007a4d !important;
+}
+
+
+/* ❌ GAP — SKELETON LOADING COLOR
+   Component: Skeleton (Dashboard View, Module View, Admin KPI List).
+   Anvil uses neutral-40/50 for skeleton shimmer. */
+
+.bk-skeleton,
+.bk-skeleton::after {
+  background-color: #f5f5f5 !important;
+  background-image: linear-gradient(90deg, #f5f5f5 25%, #eeeeee 50%, #f5f5f5 75%) !important;
+}
+
+
+/* ❌ GAP — TOAST NOTIFICATION COLORS
+   Component: Toast (all save/publish/export confirmations).
+   Anvil Toast uses inverted surface (dark bg, white text). */
+
+.bk-toast.bk-toast--success {
+  background-color: #2d2e31 !important;
+  color: #ffffff !important;
+  border-radius: 6px !important;
+  box-shadow: 0 8px 24px rgba(20, 20, 20, 0.1) !important;
+}
+
+/* ============================================================
+   END OF FILE
+   ============================================================
+   To contribute changes:
+     1. Update Anvil token values if @servicetitan/tokens is updated
+     2. Test rules_UNSTABLE selectors against the current TS version
+        (last verified: ThoughtSpot 26.x.cl)
+     3. Use the Theme Builder Playground to preview before deploy
+   ============================================================ */
